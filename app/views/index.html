@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: purple;
+      }
+      .jumbotron {
+        background-color: gold;
+      }
+    </style>
+    <title>Dad Jokes</title>
+  </head>
+  <body onload="getRandomJoke()">
+    <div class="jumbotron text-center">
+      <h1 class="display-4">Dad Jokes</h1>
+      <p class="lead">Get Ready to laugh</p>
+      <hr class="my-4" />
+      <h3 id="joke-question"></h3>
+      <p id="joke-answer"></p>
+      <button class="btn btn-primary" onclick="getRandomJoke()">
+        Get another joke
+      </button>
+      <a href="/features/addjoke/addjoke.html" class="btn btn-success"
+        >Add Joke</a
+      >
+      <a href="/features/jokelist/jokelist.html" class="btn btn-info"
+        >Joke List</a
+      >
+    </div>
+    <script>
+      //Get another joke
+    </script>
+  </body>
+</html>
