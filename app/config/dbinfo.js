@@ -1,17 +1,45 @@
-const sql = require("mssql");
+const sqlite3 = require("sqlite3").verbose();
+const db = new sqlite3.Database("./jokes.db", (err) => {
+  if (err) {
+    console.error("Connection error:", err.message);
+  } else {
+    console.log("Connected to SQLite database");
 
-const config = {
-  server: "(localdb)\\MSSQLLocalDB", // your SQL Server instance
-  database: "jokesdb", // your database name
-  options: {
-    trustedConnection: true, // enables Windows Authentication
-    trustServerCertificate: true, // required for local dev
-  },
-};
+    db.serialize(() => {
+      // Create table if not exists
+      db.run(`CREATE TABLE IF NOT EXISTS jokes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        question TEXT,
+        answer TEXT,
+        rating INTEGER
+      )`);
 
-sql
-  .connect(config)
-  .then(() => console.log("Connected via Windows Authentication"))
-  .catch((err) => console.error("Connection error:", err));
+      // Insert dummy data only if table is empty
+      db.get("SELECT COUNT(*) as count FROM jokes", (err, row) => {
+        if (err) {
+          console.error("Error checking jokes table:", err.message);
+        } else if (row.count === 0) {
+          db.run(
+            `INSERT INTO jokes (question, answer, rating) VALUES
+            ('Why couldn''t the bicycle stand up by itself?', 'Because it was two-tired.', 0),
+            ('I''m reading a book on anti-gravity.', 'It''s impossible to put down.', 0),
+            ('Did you hear about the guy who invented Lifesavers?', 'He made a mint.', 0),
+            ('I used to be a baker, but I couldn''t make enough dough.', '', 0),
+            ('What do you call a pile of cats?', 'A meowntain.', 0),
+            ('What do you get when you cross a snowman and a vampire?', 'Frostbite.', 0)
+          `,
+            (err) => {
+              if (err) {
+                console.error("Error inserting dummy data:", err.message);
+              } else {
+                console.log("Dummy jokes inserted successfully");
+              }
+            },
+          );
+        }
+      });
+    });
+  }
+});
 
-module.exports = sql;
+module.exports = db;

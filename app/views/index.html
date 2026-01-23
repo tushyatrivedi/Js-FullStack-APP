@@ -28,14 +28,25 @@
         Get another joke
       </button>
       <a href="/features/addjoke/addjoke.html" class="btn btn-success"
-        >Add Joke</a
+        >Add a Joke</a
       >
       <a href="/features/jokelist/jokelist.html" class="btn btn-info"
-        >Joke List</a
+        >List all Jokes</a
       >
     </div>
     <script>
       //Get another joke
+      function getRandomJoke() {
+        fetch("/japi/randomjokes")
+          .then((response) => response.json())
+          .then((data) => {
+            const jokeQuestion = document.getElementById("joke-question");
+            const jokeAnswer = document.getElementById("joke-answer");
+            jokeQuestion.textContent = data.question;
+            jokeAnswer.textContent = data.answer;
+          })
+          .catch((error) => console.log(error));
+      }
     </script>
   </body>
 </html>
