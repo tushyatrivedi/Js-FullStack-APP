@@ -1,0 +1,12 @@
+{
+  "name": "js-fullstack-app",
+  "version": "1.0.0",
+  "description": "Dad jokes app",
+  "license": "ISC",
+  "author": "Tushya Trivedi",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
